@@ -149,3 +149,112 @@ body:not(.full) .explore { top: 66px; }
 body.full .chips { left: 26px; right: auto; top: 26px; }
 body.exploring .chips { display: none; }
 @media (max-width: 760px) { body.full .explore { top: 70px; } }
+
+
+/* ---------- responsive live layout ---------- */
+@media (max-width: 600px) {
+  body.full #stage {
+    width: 100vw;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  body.full .controls {
+    top: max(10px, env(safe-area-inset-top));
+    right: 10px;
+    left: 10px;
+    justify-content: flex-end;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  body.full .controls button {
+    font-size: 9px;
+    padding: 7px 9px;
+    white-space: nowrap;
+  }
+
+  body.full .chips {
+    top: max(58px, calc(env(safe-area-inset-top) + 52px));
+    left: 10px;
+    right: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    pointer-events: none;
+  }
+
+  body.full .chips span {
+    font-size: 9px;
+    padding: 4px 7px;
+  }
+
+  body.full .stats {
+    left: 14px;
+    bottom: max(26px, calc(env(safe-area-inset-bottom) + 18px));
+    gap: 14px;
+  }
+
+  body.full .stat { font-size: 17px; }
+  body.full .stat.big { font-size: 25px; letter-spacing: -0.7px; }
+  body.full .stat small { font-size: 8px; margin-top: 4px; }
+
+  body.full .spot {
+    left: 12px;
+    right: 12px;
+    bottom: max(92px, calc(env(safe-area-inset-bottom) + 82px));
+    max-width: none;
+    padding: 10px 12px;
+    border-radius: 13px;
+    text-align: center;
+  }
+
+  body.full .spot-lang { font-size: clamp(18px, 5vw, 23px); }
+  body.full .spot-native {
+    font-size: clamp(14px, 4vw, 17px);
+    overflow-wrap: anywhere;
+  }
+  body.full .spot-k { font-size: 8px; }
+  body.full .spot-mean { font-size: 9px; }
+
+  body.full .quote {
+    left: 16px;
+    right: 16px;
+    bottom: max(150px, calc(env(safe-area-inset-bottom) + 140px));
+    font-size: clamp(19px, 5.5vw, 23px);
+  }
+
+  body.full .track {
+    left: 14px;
+    right: 62px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  body.full .timer {
+    right: 14px;
+    bottom: max(5px, calc(env(safe-area-inset-bottom) - 7px));
+    font-size: 9px;
+  }
+
+  body.full .explore {
+    top: max(112px, calc(env(safe-area-inset-top) + 104px));
+    left: 12px;
+    width: calc(100% - 24px);
+  }
+
+  body.full .search input {
+    font-size: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  body.full .results button { padding: 11px 12px; }
+  body.full .hint { font-size: 9px; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  body.full .chips { top: 58px; }
+  body.full .stats { bottom: 18px; }
+  body.full .spot { bottom: 62px; max-width: min(420px, calc(100% - 24px)); }
+  body.full .quote { bottom: 100px; }
+  body.full .explore { top: 104px; }
+}
